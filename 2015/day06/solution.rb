@@ -9,14 +9,14 @@ commands = File.read(input_path).strip
 grid = Array.new(1000) { Array.new(1000, 0) }
 
 light_grid = LightSwitcher.new(grid, commands)
-light_grid.process_commands_part1
+light_grid.process_commands
 puts light_grid.lit_lights_count
 
 puts "day 6 part 1 : #{light_grid.lit_lights_count}"
 
 puts(Benchmark.measure { 
   light_grid = LightSwitcher.new(grid, commands)
-  light_grid.process_commands_part1
+  light_grid.process_commands
   light_grid.lit_lights_count
 }) # 4.114391s
 
